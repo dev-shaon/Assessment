@@ -1,0 +1,126 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "minutes_ago": 125,
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "minutes_ago": 4300,
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "minutes_ago": 30,
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "minutes_ago": 2100,
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "minutes_ago": 1500,
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত",
+      "body_en": "The Model Test 2 routine is now on the notice board. Check your subjects and timings.",
+      "body_bn": "মডেল টেস্ট ২-এর রুটিন নোটিশ বোর্ডে দেওয়া হয়েছে। বিষয় ও সময় দেখে নিন।",
+      "minutes_ago": 90,
+      "is_read": false,
+      "link": "https://school.example.com/exam-routine.pdf"
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যোগ হয়েছে",
+      "body_en": "A Physics live class has been added on Thursday at 8 PM.",
+      "body_bn": "বৃহস্পতিবার রাত ৮টায় পদার্থবিজ্ঞানের একটি লাইভ ক্লাস যোগ করা হয়েছে।",
+      "minutes_ago": 1600,
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "ফি-এর অনুস্মারক",
+      "body_en": "Please pay this month's tuition fee by the 15th to avoid late charges.",
+      "body_bn": "বিলম্ব ফি এড়াতে এই মাসের টিউশন ফি ১৫ তারিখের মধ্যে পরিশোধ করুন।",
+      "minutes_ago": 8000,
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Result published",
+      "title_bn": "ফলাফল প্রকাশিত",
+      "body_en": "Model Test 1 results are out. Open your profile to see your marks.",
+      "body_bn": "মডেল টেস্ট ১-এর ফলাফল প্রকাশিত হয়েছে। নম্বর দেখতে আপনার প্রোফাইলে যান।",
+      "minutes_ago": 600,
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "Assignment due soon",
+      "title_bn": "অ্যাসাইনমেন্ট জমার সময় ঘনিয়ে আসছে",
+      "body_en": "Chemistry assignment 3 is due on Friday at 11:59 PM. Submit it on time.",
+      "body_bn": "রসায়ন অ্যাসাইনমেন্ট ৩ শুক্রবার রাত ১১টা ৫৯ মিনিটের মধ্যে জমা দিতে হবে।",
+      "minutes_ago": 200,
+      "is_read": false
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Library hours changed",
+      "title_bn": "লাইব্রেরির সময় পরিবর্তন",
+      "body_en": "From next week the library will close at 6 PM on weekdays.",
+      "body_bn": "আগামী সপ্তাহ থেকে সপ্তাহের কাজের দিনগুলোতে লাইব্রেরি বিকাল ৬টায় বন্ধ হবে।",
+      "minutes_ago": 12000,
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "title_en": "Parent meeting",
+      "title_bn": "অভিভাবক সভা",
+      "body_en": "A parent-teacher meeting is planned for Saturday at 10 AM. Please confirm attendance.",
+      "body_bn": "শনিবার সকাল ১০টায় অভিভাবক-শিক্ষক সভা হবে। অনুগ্রহ করে উপস্থিতি নিশ্চিত করুন।",
+      "minutes_ago": 2800,
+      "is_read": false,
+      "link": "https://school.example.com/meeting-form"
+    }
+  ]
+}

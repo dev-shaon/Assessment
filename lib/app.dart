@@ -1,33 +1,24 @@
+import 'package:assessment/features/notices/presentation/screens/notice_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+void main() {
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Notice Board',
-      debugShowCheckedModeBanner: false,
-
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF0891B2),
-          brightness: Brightness.light,
-        ),
-      ),
-
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF0891B2),
-          brightness: Brightness.dark,
-        ),
-      ),
-
-      themeMode: ThemeMode.system,
-
-      home: const Scaffold(body: Center(child: Text('Notice Board'))),
+    return ScreenUtilInit(
+      designSize: const Size(375, 812), // apnar Figma design size din
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return MaterialApp(debugShowCheckedModeBanner: false, home: child);
+      },
+      child: const NoticeScreen(),
     );
   }
 }
