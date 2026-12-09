@@ -115,9 +115,9 @@ A Flutter-based notice board application built as part of the Notice 101 assessm
 
 ## Screen Recording
 
-A 30-second screen recording demonstrating the application is included here:
+A screen recording demonstrating the application is included here:
 
-`recordings/notice_101_demo.mp4`
+https://github.com/dev-shaon/Assessment/issues/7
 
 ## AI Usage Log
 
