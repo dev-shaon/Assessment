@@ -1,13 +1,11 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-class LanguageSwitchingNotifier extends Notifier<bool> {
+part 'language_switching_provider.g.dart';
+
+@Riverpod(keepAlive: true)
+class LanguageSwitchingController extends _$LanguageSwitchingController {
   @override
   bool build() => false;
 
   void setSwitching(bool value) => state = value;
 }
-
-final languageSwitchingProvider =
-    NotifierProvider<LanguageSwitchingNotifier, bool>(
-      LanguageSwitchingNotifier.new,
-    );

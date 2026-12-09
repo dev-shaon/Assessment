@@ -36,5 +36,11 @@
         "h_ago": "{} h ago",
         "yesterday": "Yesterday",
         "days_ago": "{} days ago"
+    },
+    "debug": {
+        "title": "Debug Options",
+        "description": "Simulate a one-time API failure",
+        "fail_next_load": "Fail Next Load",
+        "fail_next_save": "Fail Next Save"
     }
 }

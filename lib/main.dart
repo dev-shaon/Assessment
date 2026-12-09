@@ -12,7 +12,10 @@ Future<void> main() async {
       supportedLocales: const [Locale('en'), Locale('bn')],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
-      child: const ProviderScope(child: MyApp()),
+      child: ProviderScope(
+        retry: (retryCount, error) => null,
+        child: const MyApp(),
+      ),
     ),
   );
 }

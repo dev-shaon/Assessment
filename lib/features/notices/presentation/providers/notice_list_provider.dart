@@ -1,7 +1,9 @@
 import 'package:assessment/features/notices/domain/entities/notice_entity.dart';
 import 'package:assessment/features/notices/presentation/providers/notice_api_provider.dart';
 import 'package:assessment/features/notices/presentation/providers/notice_filter_provider.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'notice_list_provider.g.dart';
 
 class SaveFailure {
   const SaveFailure({required this.noticeId});
@@ -9,18 +11,18 @@ class SaveFailure {
   final String? noticeId;
 }
 
-class SaveFailureNotifier extends Notifier<SaveFailure?> {
+@Riverpod(keepAlive: true)
+class SaveFailureController extends _$SaveFailureController {
   @override
   SaveFailure? build() => null;
 
-  void report({String? noticeId}) => state = SaveFailure(noticeId: noticeId);
+  void report({String? noticeId}) {
+    state = SaveFailure(noticeId: noticeId);
+  }
 }
 
-final saveFailureProvider = NotifierProvider<SaveFailureNotifier, SaveFailure?>(
-  SaveFailureNotifier.new,
-);
-
-class NoticeListNotifier extends AsyncNotifier<List<NoticeEntity>> {
+@Riverpod(keepAlive: true)
+class NoticeListController extends _$NoticeListController {
   final Set<String> _pending = {};
   bool _markingAll = false;
 
@@ -43,11 +45,12 @@ class NoticeListNotifier extends AsyncNotifier<List<NoticeEntity>> {
 
     _pending.add(id);
     state = AsyncData(_setRead(current, id, true));
+
     try {
       await ref.read(noticeRepositoryProvider).markAsRead(id);
     } catch (_) {
       state = AsyncData(_setRead(state.value ?? current, id, false));
-      ref.read(saveFailureProvider.notifier).report(noticeId: id);
+      ref.read(saveFailureControllerProvider.notifier).report(noticeId: id);
     } finally {
       _pending.remove(id);
     }
@@ -71,7 +74,7 @@ class NoticeListNotifier extends AsyncNotifier<List<NoticeEntity>> {
         for (final n in latest)
           if (unreadIds.contains(n.id)) n.copyWith(isRead: false) else n,
       ]);
-      ref.read(saveFailureProvider.notifier).report();
+      ref.read(saveFailureControllerProvider.notifier).report();
     } finally {
       _markingAll = false;
     }
@@ -90,30 +93,25 @@ class NoticeListNotifier extends AsyncNotifier<List<NoticeEntity>> {
   }
 }
 
-final noticeListProvider =
-    AsyncNotifierProvider<NoticeListNotifier, List<NoticeEntity>>(
-      NoticeListNotifier.new,
-    );
+@Riverpod(keepAlive: true)
+List<NoticeEntity> filteredNotices(Ref ref, List<NoticeEntity> notices) {
+  final selectedFilter = ref.watch(noticeFilterControllerProvider);
 
-final filteredNoticesProvider =
-    Provider.family<List<NoticeEntity>, List<NoticeEntity>>((ref, notices) {
-      final selectedFilter = ref.watch(noticeFilterProvider);
+  switch (selectedFilter) {
+    case NoticeFilter.all:
+      return notices;
 
-      switch (selectedFilter) {
-        case NoticeFilter.all:
-          return notices;
+    case NoticeFilter.unread:
+      return notices.where((notice) => !notice.isRead).toList();
 
-        case NoticeFilter.unread:
-          return notices.where((notice) => !notice.isRead).toList();
+    case NoticeFilter.exams:
+      return notices
+          .where((notice) => notice.category.toLowerCase() == 'exams')
+          .toList();
 
-        case NoticeFilter.exams:
-          return notices
-              .where((notice) => notice.category.toLowerCase() == 'exams')
-              .toList();
-
-        case NoticeFilter.classes:
-          return notices
-              .where((notice) => notice.category.toLowerCase() == 'classes')
-              .toList();
-      }
-    });
+    case NoticeFilter.classes:
+      return notices
+          .where((notice) => notice.category.toLowerCase() == 'classes')
+          .toList();
+  }
+}

@@ -3,6 +3,13 @@ import 'package:assessment/features/notices/presentation/screens/notice_screen.d
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
+final GoRouter appRouter = GoRouter(
+  routes: [
+    GoRoute(path: '/', builder: (context, state) => const NoticeScreen()),
+  ],
+);
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -14,7 +21,7 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return MaterialApp(
+        return MaterialApp.router(
           debugShowCheckedModeBanner: false,
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,
@@ -28,10 +35,9 @@ class MyApp extends StatelessWidget {
               elevation: 0,
             ),
           ),
-          home: child,
+          routerConfig: appRouter,
         );
       },
-      child: const NoticeScreen(),
     );
   }
 }

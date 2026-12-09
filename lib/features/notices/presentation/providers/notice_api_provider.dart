@@ -3,22 +3,27 @@ import 'package:assessment/features/notices/data/datasources/notice_local_data_s
 import 'package:assessment/features/notices/data/datasources/notice_remote_data_source.dart';
 import 'package:assessment/features/notices/data/repositories/notice_repository_impl.dart';
 import 'package:assessment/features/notices/domain/repositories/notice_repository.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'notice_api_provider.g.dart';
 
 // Remote Data Source
-final noticeRemoteDataSourceProvider = Provider<NoticeRemoteDataSource>((ref) {
+@Riverpod(keepAlive: true)
+NoticeRemoteDataSource noticeRemoteDataSource(Ref ref) {
   return NoticeRemoteDataSource(DioClient.dio);
-});
+}
 
 // Local Data Source
-final noticeLocalDataSourceProvider = Provider<NoticeLocalDataSource>((ref) {
+@Riverpod(keepAlive: true)
+NoticeLocalDataSource noticeLocalDataSource(Ref ref) {
   return NoticeLocalDataSource();
-});
+}
 
 // Repository
-final noticeRepositoryProvider = Provider<NoticeRepository>((ref) {
+@Riverpod(keepAlive: true)
+NoticeRepository noticeRepository(Ref ref) {
   return NoticeRepositoryImpl(
     ref.watch(noticeRemoteDataSourceProvider),
     ref.watch(noticeLocalDataSourceProvider),
   );
-});
+}

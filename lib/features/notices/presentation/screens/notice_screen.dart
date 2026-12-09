@@ -3,6 +3,7 @@ import 'package:assessment/features/notices/domain/entities/notice_entity.dart';
 import 'package:assessment/features/notices/presentation/providers/language_switching_provider.dart';
 import 'package:assessment/features/notices/presentation/providers/notice_list_provider.dart';
 import 'package:assessment/features/notices/presentation/widgets/appbar_widget.dart';
+import 'package:assessment/features/notices/presentation/widgets/debug_failure_widget.dart';
 import 'package:assessment/features/notices/presentation/widgets/empty_notice_widget.dart';
 import 'package:assessment/features/notices/presentation/widgets/error_notice_widget.dart';
 import 'package:assessment/features/notices/presentation/widgets/filter_widget.dart';
@@ -34,7 +35,7 @@ class NoticeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     context.locale;
 
-    ref.listen<SaveFailure?>(saveFailureProvider, (previous, next) {
+    ref.listen<SaveFailure?>(saveFailureControllerProvider, (previous, next) {
       if (next == null) return;
 
       ScaffoldMessenger.of(context)
@@ -52,15 +53,15 @@ class NoticeScreen extends ConsumerWidget {
               label: 'retry'.tr().toUpperCase(),
               textColor: AppColors.cE5484D,
               onPressed: () {
-                ref.read(noticeListProvider.notifier).retry(next);
+                ref.read(noticeListControllerProvider.notifier).retry(next);
               },
             ),
           ),
         );
     });
 
-    final noticeAsync = ref.watch(noticeListProvider);
-    final switching = ref.watch(languageSwitchingProvider);
+    final noticeAsync = ref.watch(noticeListControllerProvider);
+    final switching = ref.watch(languageSwitchingControllerProvider);
 
     final unreadCount =
         noticeAsync.value?.where((notice) => !notice.isRead).length ?? 0;
@@ -72,10 +73,20 @@ class NoticeScreen extends ConsumerWidget {
           actionText: 'mark_all_read'.tr(),
           unreadCount: unreadCount,
           onTap: unreadCount > 0
-              ? ref.read(noticeListProvider.notifier).markAllAsRead
+              ? ref.read(noticeListControllerProvider.notifier).markAllAsRead
               : null,
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.bug_report_outlined),
+            tooltip: 'debug.title'.tr(),
+            onPressed: () {
+              showDialog<void>(
+                context: context,
+                builder: (context) => const DebugFailureWidget(),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.translate),
             onPressed: switching ? null : () => _switchLanguage(context, ref),
@@ -93,16 +104,14 @@ class NoticeScreen extends ConsumerWidget {
                 SizedBox(height: 12.h),
                 Expanded(
                   child: noticeAsync.when(
+                    skipError: false,
                     loading: () => Skeletonizer(
                       enabled: true,
                       effect: const ShimmerEffect(),
                       child: NoticeListWidget(notices: _skeletonNotices),
                     ),
-                    error: (error, stackTrace) => ErrorNoticeWidget(
-                      onRetry: () {
-                        ref.invalidate(noticeListProvider);
-                      },
-                    ),
+                    error: (error, stackTrace) =>
+                        ErrorNoticeWidget(onRetry: () => _refresh(ref)),
                     data: (noticeList) {
                       final notices = ref.watch(
                         filteredNoticesProvider(noticeList),
@@ -124,8 +133,6 @@ class NoticeScreen extends ConsumerWidget {
               ],
             ),
           ),
-
-          // Language switching skeleton overlay
           if (switching)
             Positioned.fill(
               child: AbsorbPointer(
@@ -149,11 +156,10 @@ class NoticeScreen extends ConsumerWidget {
     );
   }
 
-  // Language switching
   Future<void> _switchLanguage(BuildContext context, WidgetRef ref) async {
     final next = context.locale.languageCode == 'bn' ? 'en' : 'bn';
 
-    final switching = ref.read(languageSwitchingProvider.notifier);
+    final switching = ref.read(languageSwitchingControllerProvider.notifier);
 
     switching.setSwitching(true);
 
@@ -170,14 +176,12 @@ class NoticeScreen extends ConsumerWidget {
 
   Future<void> _refresh(WidgetRef ref) async {
     try {
-      final result = ref.refresh(noticeListProvider.future);
-      await result;
-    } catch (_) {
-      // Error state is handled by AsyncValue.
-    }
+      final refreshFuture = ref.refresh(noticeListControllerProvider.future);
+
+      await refreshFuture.then<void>((_) {});
+    } catch (_) {}
   }
 
-  // Empty state refresh support
   Widget _refreshable(WidgetRef ref, Widget child) {
     return RefreshIndicator(
       onRefresh: () => _refresh(ref),

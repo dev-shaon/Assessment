@@ -12,10 +12,10 @@ class NoticeListWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final expandedId = ref.watch(expandedNoticeProvider);
+    final expandedId = ref.watch(expandedNoticeControllerProvider);
 
     return ListView.builder(
-      physics: BouncingScrollPhysics(),
+      physics: const BouncingScrollPhysics(),
       padding: EdgeInsets.zero,
       itemCount: notices.length,
       itemBuilder: (context, index) {
@@ -25,9 +25,14 @@ class NoticeListWidget extends ConsumerWidget {
           notice: notice,
           isExpanded: expandedId == notice.id,
           onTap: () {
-            ref.read(expandedNoticeProvider.notifier).toggle(notice.id);
+            ref
+                .read(expandedNoticeControllerProvider.notifier)
+                .toggle(notice.id);
+
             if (!notice.isRead) {
-              ref.read(noticeListProvider.notifier).markAsRead(notice.id);
+              ref
+                  .read(noticeListControllerProvider.notifier)
+                  .markAsRead(notice.id);
             }
           },
         );
