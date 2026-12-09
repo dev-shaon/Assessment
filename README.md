@@ -1,17 +1,124 @@
-# assessment
+# Notice 101 – Notice Board App
 
-A new Flutter project.
+A Flutter-based notice board application built as part of the Notice 101 assessment.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Display notices in a clean, organized list.
+- Expand notices by tapping on them.
+- Automatically mark notices as read.
+- Optimistic mark-as-read with rollback on failure.
+- Mark all notices as read.
+- Filter notices by All, Unread, Exams, and Classes.
+- Pull-to-refresh functionality.
+- Loading skeleton, error, and empty states.
+- Retry failed requests.
+- English and Bangla language support.
+- Local persistence of read status.
+- Debug options to simulate one-time API failures.
 
-A few resources to get you started if this is your first Flutter project:
+## Technologies Used
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter & Dart
+- Riverpod with Code Generation
+- Dio
+- Freezed
+- GoRouter
+- Easy Localization
+- Skeletonizer
+- GetStorage
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## How to Run
+
+1. Clone the repository:
+
+   ```bash
+   git clone YOUR_GITHUB_REPOSITORY_URL
+   ```
+
+2. Navigate to the project:
+
+   ```bash
+   cd assessment
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   flutter pub get
+   ```
+
+4. Generate required files:
+
+   ```bash
+   dart run build_runner build --delete-conflicting-outputs
+   ```
+
+5. Run the application:
+
+   ```bash
+   flutter run
+   ```
+
+## Architecture & Key Decisions
+
+- Used feature-based Clean Architecture with Data, Domain, and Presentation layers.
+- Kept UI screens independent of the data layer.
+- Used Riverpod for state management.
+- Used a repository pattern to separate data access from business logic.
+- Used Dio with a mock interceptor to simulate API requests.
+- Used Freezed and JSON serialization for data models.
+- Used local storage to preserve read status after app restart.
+- Implemented optimistic updates with rollback when saving fails.
+- Added a debug option to simulate one-time load and save failures.
+
+## What I Cut
+
+- Real backend integration because the assessment uses a mock API.
+- User authentication and account management.
+- Push notifications.
+- Additional screens and advanced notice management features.
+
+## What I Would Improve With More Time
+
+- Integrate a real backend API.
+- Add unit and widget tests.
+- Improve accessibility and UI animations.
+- Add pagination for a large number of notices.
+- Add more robust offline support.
+- Improve error monitoring and logging.
+
+## Screenshots
+
+Screenshots of the application:
+
+
+
+*Update the image paths and filenames according to the screenshots in your repository.*
+
+## Screen Recording
+
+A 30-second screen recording demonstrating the application is included here:
+
+`recordings/notice_101_demo.mp4`
+
+## AI Usage Log
+
+All prompts used during AI-assisted development are documented separately in:
+
+[AI_USAGE_LOG.md](AI_USAGE_LOG.md)
+
+## Code Quality
+
+The project was formatted and analyzed using:
+
+```bash
+dart format .
+flutter analyze
+```
+
+**Expected result:** No issues found.
+
+## Author
+
+Developed as part of the Notice 101 Flutter assessment.
