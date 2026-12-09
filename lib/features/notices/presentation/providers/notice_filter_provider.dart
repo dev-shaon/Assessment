@@ -1,8 +1,11 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'notice_filter_provider.g.dart';
 
 enum NoticeFilter { all, unread, exams, classes }
 
-class NoticeFilterNotifier extends Notifier<NoticeFilter> {
+@riverpod
+class NoticeFilterController extends _$NoticeFilterController {
   @override
   NoticeFilter build() {
     return NoticeFilter.all;
@@ -12,8 +15,3 @@ class NoticeFilterNotifier extends Notifier<NoticeFilter> {
     state = filter;
   }
 }
-
-final noticeFilterProvider =
-    NotifierProvider<NoticeFilterNotifier, NoticeFilter>(
-      NoticeFilterNotifier.new,
-    );

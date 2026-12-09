@@ -1,4 +1,10 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
 part of 'notice_model.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
 
 _NoticeResponse _$NoticeResponseFromJson(Map<String, dynamic> json) =>
     _NoticeResponse(

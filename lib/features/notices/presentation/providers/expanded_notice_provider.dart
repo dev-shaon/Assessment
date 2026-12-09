@@ -1,6 +1,9 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-class ExpandedNoticeNotifier extends Notifier<String?> {
+part 'expanded_notice_provider.g.dart';
+
+@Riverpod(keepAlive: true)
+class ExpandedNoticeController extends _$ExpandedNoticeController {
   @override
   String? build() => null;
 
@@ -8,8 +11,3 @@ class ExpandedNoticeNotifier extends Notifier<String?> {
     state = state == noticeId ? null : noticeId;
   }
 }
-
-final expandedNoticeProvider =
-    NotifierProvider<ExpandedNoticeNotifier, String?>(
-      ExpandedNoticeNotifier.new,
-    );

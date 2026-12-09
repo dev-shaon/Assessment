@@ -9,7 +9,7 @@ class FilterWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedFilter = ref.watch(noticeFilterProvider);
+    final selectedFilter = ref.watch(noticeFilterControllerProvider);
 
     final filters = [
       NoticeFilter.all,
@@ -25,8 +25,9 @@ class FilterWidget extends ConsumerWidget {
         final isSelected = selectedFilter == filter;
 
         return GestureDetector(
-          onTap: () =>
-              ref.read(noticeFilterProvider.notifier).selectFilter(filter),
+          onTap: () => ref
+              .read(noticeFilterControllerProvider.notifier)
+              .selectFilter(filter),
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
             decoration: BoxDecoration(
