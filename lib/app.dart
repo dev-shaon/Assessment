@@ -9,8 +9,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const pureWhite = Color(0xFFFFFFFF);
-
     return ScreenUtilInit(
       designSize: const Size(375, 812),
       minTextAdapt: true,
