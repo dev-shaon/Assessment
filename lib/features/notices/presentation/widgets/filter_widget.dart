@@ -25,13 +25,12 @@ class FilterWidget extends ConsumerWidget {
         final isSelected = selectedFilter == filter;
 
         return GestureDetector(
-          onTap: () {
-            ref.read(noticeFilterProvider.notifier).selectFilter(filter);
-          },
+          onTap: () =>
+              ref.read(noticeFilterProvider.notifier).selectFilter(filter),
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
             decoration: BoxDecoration(
-              color: isSelected ? AppColors.c0891B2 : Colors.white,
+              color: isSelected ? AppColors.c0891B2 : AppColors.cFFFFFF,
               borderRadius: BorderRadius.circular(20.r),
               border: Border.all(
                 color: isSelected ? AppColors.c0891B2 : AppColors.c64748B,
@@ -42,7 +41,7 @@ class FilterWidget extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
-                color: isSelected ? Colors.white : AppColors.c64748B,
+                color: isSelected ? AppColors.cFFFFFF : AppColors.c64748B,
               ),
             ),
           ),

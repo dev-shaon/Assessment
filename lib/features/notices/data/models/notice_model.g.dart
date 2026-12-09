@@ -17,8 +17,9 @@ _NoticeModel _$NoticeModelFromJson(Map<String, dynamic> json) => _NoticeModel(
   titleBn: json['title_bn'] as String,
   bodyEn: json['body_en'] as String,
   bodyBn: json['body_bn'] as String,
-  publishedAt: json['published_at'] as String,
+  minutesAgo: (json['minutes_ago'] as num).toInt(),
   isRead: json['is_read'] as bool? ?? false,
+  link: json['link'] as String?,
 );
 
 Map<String, dynamic> _$NoticeModelToJson(_NoticeModel instance) =>
@@ -29,6 +30,7 @@ Map<String, dynamic> _$NoticeModelToJson(_NoticeModel instance) =>
       'title_bn': instance.titleBn,
       'body_en': instance.bodyEn,
       'body_bn': instance.bodyBn,
-      'published_at': instance.publishedAt,
+      'minutes_ago': instance.minutesAgo,
       'is_read': instance.isRead,
+      'link': instance.link,
     };

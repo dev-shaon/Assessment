@@ -20,6 +20,7 @@ dependencies:
   go_router: ^18.2.0
   easy_localization: ^3.0.8
   shared_preferences: ^2.5.6
+  skeletonizer: ^3.0.0
 
 dev_dependencies:
   flutter_test:
@@ -37,6 +38,7 @@ flutter:
 
   assets:
     - assets/data/
+    - assets/translations/
 
   # example:
   # fonts:

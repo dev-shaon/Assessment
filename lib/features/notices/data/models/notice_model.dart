@@ -21,8 +21,9 @@ abstract class NoticeModel with _$NoticeModel {
     @JsonKey(name: 'title_bn') required String titleBn,
     @JsonKey(name: 'body_en') required String bodyEn,
     @JsonKey(name: 'body_bn') required String bodyBn,
-    @JsonKey(name: 'published_at') required String publishedAt,
+    @JsonKey(name: 'minutes_ago') required int minutesAgo,
     @JsonKey(name: 'is_read') @Default(false) bool isRead,
+    @JsonKey(name: 'link') String? link,
   }) = _NoticeModel;
 
   factory NoticeModel.fromJson(Map<String, dynamic> json) =>
