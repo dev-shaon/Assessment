@@ -90,7 +90,24 @@ A Flutter-based notice board application built as part of the Notice 101 assessm
 
 ## Screenshots
 
-Screenshots of the application:
+## Screenshots
+
+### Notice Board
+<img width="422" height="923" alt="Screenshot 2026-12-09 162159" src="https://github.com/user-attachments/assets/5347b6d8-ac34-4f8b-94cc-8abc793a42a8" />
+
+
+### Notice Details
+<img width="422" height="917" alt="image" src="https://github.com/user-attachments/assets/d8e4b246-6c8f-4d07-ba94-0c94a57655b0" />
+
+
+### Loading State
+<img width="412" height="897" alt="image" src="https://github.com/user-attachments/assets/00a5fd08-b16d-4959-8e24-9f7e0911e472" />
+
+
+### Error State
+<img width="410" height="925" alt="Screenshot 2026-12-09 162321" src="https://github.com/user-attachments/assets/dbfdf418-2523-433c-8365-a2821ae7f61a" />
+
+
 
 
 
