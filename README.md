@@ -88,7 +88,6 @@ A Flutter-based notice board application built as part of the Notice 101 assessm
 - Add more robust offline support.
 - Improve error monitoring and logging.
 
-## Screenshots
 
 ## Screenshots
 
@@ -107,11 +106,6 @@ A Flutter-based notice board application built as part of the Notice 101 assessm
 ### Error State
 <img width="410" height="925" alt="Screenshot 2026-12-09 162321" src="https://github.com/user-attachments/assets/dbfdf418-2523-433c-8365-a2821ae7f61a" />
 
-
-
-
-
-*Update the image paths and filenames according to the screenshots in your repository.*
 
 ## Screen Recording
 
