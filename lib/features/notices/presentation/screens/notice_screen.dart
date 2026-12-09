@@ -33,8 +33,10 @@ class NoticeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     context.locale;
+
     ref.listen<SaveFailure?>(saveFailureProvider, (previous, next) {
       if (next == null) return;
+
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
@@ -49,8 +51,9 @@ class NoticeScreen extends ConsumerWidget {
             action: SnackBarAction(
               label: 'retry'.tr().toUpperCase(),
               textColor: AppColors.cE5484D,
-              onPressed: () =>
-                  ref.read(noticeListProvider.notifier).retry(next),
+              onPressed: () {
+                ref.read(noticeListProvider.notifier).retry(next);
+              },
             ),
           ),
         );
@@ -58,7 +61,9 @@ class NoticeScreen extends ConsumerWidget {
 
     final noticeAsync = ref.watch(noticeListProvider);
     final switching = ref.watch(languageSwitchingProvider);
-    final unreadCount = noticeAsync.value?.where((n) => !n.isRead).length ?? 0;
+
+    final unreadCount =
+        noticeAsync.value?.where((notice) => !notice.isRead).length ?? 0;
 
     return Scaffold(
       appBar: AppBar(
@@ -94,7 +99,9 @@ class NoticeScreen extends ConsumerWidget {
                       child: NoticeListWidget(notices: _skeletonNotices),
                     ),
                     error: (error, stackTrace) => ErrorNoticeWidget(
-                      onRetry: () => ref.invalidate(noticeListProvider),
+                      onRetry: () {
+                        ref.invalidate(noticeListProvider);
+                      },
                     ),
                     data: (noticeList) {
                       final notices = ref.watch(
@@ -117,7 +124,9 @@ class NoticeScreen extends ConsumerWidget {
               ],
             ),
           ),
-          if (switching) ...[
+
+          // Language switching skeleton overlay
+          if (switching)
             Positioned.fill(
               child: AbsorbPointer(
                 absorbing: true,
@@ -135,42 +144,53 @@ class NoticeScreen extends ConsumerWidget {
                 ),
               ),
             ),
-          ],
         ],
       ),
     );
   }
 
+  // Language switching
   Future<void> _switchLanguage(BuildContext context, WidgetRef ref) async {
     final next = context.locale.languageCode == 'bn' ? 'en' : 'bn';
+
     final switching = ref.read(languageSwitchingProvider.notifier);
 
     switching.setSwitching(true);
-    await Future.delayed(const Duration(milliseconds: 600));
-    if (!context.mounted) return;
 
-    await context.setLocale(Locale(next));
-    if (!context.mounted) return;
-    switching.setSwitching(false);
+    try {
+      await Future.delayed(const Duration(milliseconds: 600));
+
+      if (!context.mounted) return;
+
+      await context.setLocale(Locale(next));
+    } finally {
+      switching.setSwitching(false);
+    }
   }
 
   Future<void> _refresh(WidgetRef ref) async {
     try {
-      await ref.refresh(noticeListProvider.future);
-    } catch (_) {}
+      final result = ref.refresh(noticeListProvider.future);
+      await result;
+    } catch (_) {
+      // Error state is handled by AsyncValue.
+    }
   }
 
+  // Empty state refresh support
   Widget _refreshable(WidgetRef ref, Widget child) {
     return RefreshIndicator(
       onRefresh: () => _refresh(ref),
       child: LayoutBuilder(
-        builder: (context, constraints) => SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: Center(child: child),
-          ),
-        ),
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Center(child: child),
+            ),
+          );
+        },
       ),
     );
   }
