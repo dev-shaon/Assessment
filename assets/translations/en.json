@@ -1,0 +1,40 @@
+{
+    "notices": "Notices",
+    "mark_all_read": "Mark all read",
+    "new": "New",
+    "retry": "Retry",
+    "filter": {
+        "all": "All",
+        "unread": "Unread",
+        "exams": "Exams",
+        "classes": "Classes"
+    },
+    "category": {
+        "exams": "Exams",
+        "classes": "Classes",
+        "general": "General"
+    },
+    "empty": {
+        "title": "No notices yet",
+        "message": "New notices from your school\nshow up here"
+    },
+    "caught_up": {
+        "title": "You're all caught up",
+        "message": "No unread notices\nright now."
+    },
+    "error": {
+        "title": "Couldn't load notices",
+        "message": "Check your connection and try\nagain."
+    },
+    "snack": {
+        "save_failed": "Couldn't mark as read",
+        "mark_all_failed": "Couldn't mark all as read"
+    },
+    "time": {
+        "just_now": "Just now",
+        "min_ago": "{} min ago",
+        "h_ago": "{} h ago",
+        "yesterday": "Yesterday",
+        "days_ago": "{} days ago"
+    }
+}
